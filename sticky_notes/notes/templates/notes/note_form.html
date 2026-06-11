@@ -1,0 +1,38 @@
+<!-- notes/templates/notes/note_form.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    Sticky Note Board -
+    {% if form.instance.pk %}Edit{% else %}Create{% endif %}
+    note
+{% endblock %}
+{% block content %}
+    <h2>
+      {% if form.instance.pk %}Edit{% else %}Create{% endif %} Note
+    </h2>
+
+    <form method="post"
+          action="{% if form.instance.pk %}{% url 'note_update' pk=form.instance.pk %}{% else %}{% url 'note_create' %}{% endif %}">
+    
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div>
+            <a href="#" 
+            class="floating-note"
+            onclick="this.closest('form').submit(); return false;">
+            <img 
+            src="{% static 'notes/StickyNoteSave.png' %}" 
+            alt="Save Sticky Note">
+            <p class="mini-text">Save Sticky Note</p>
+            </a>
+
+            <a href="{% url 'note_list' %}" class="floating-note">
+            <img
+            src="{% static 'notes/StickyNoteBack.png' %}"
+            alt="Back to Note List">
+            <p class="mini-text">Back to Note List</p>
+            </a>
+        </div>
+    </form>
+{% endblock %}

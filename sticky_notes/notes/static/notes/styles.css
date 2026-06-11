@@ -1,0 +1,83 @@
+/* notes/static/notes/styles.css */
+body {
+    font-family: "Arial", sans-serif;
+}
+
+header {
+    background-color: #ad750d;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+main {
+    margin: 50px;
+    margin-left: 120px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 20px;
+}
+
+.mini-text {
+    font-size: 10px;
+    margin-top: -20px; /* small gap below image */
+    line-height: 1;
+    text-align: center;
+}
+
+footer {
+    background-color: #ad750d;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+.floating-note {
+    display: inline-block;
+    flex-direction: column;
+    align-items: center; /* centers text under image */
+    cursor: pointer;
+    z-index: 999;
+    text-decoration: none; /* optional: removes underline */
+}
+
+.floating-note img {
+    width: 90px;
+    height: auto;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+}
+
+.floating-note img:hover {
+    transform: scale(1.08) rotate(-2deg);
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35));
+}
+
+
+.horizontal-array {
+    display: flex; /* Aligns children in a row */
+    flex-wrap: wrap;
+    gap: 20px; /* Optional: adds space between boxes */
+    align-items: flex-start;
+}
+  
+.sticky-note {
+    display: block; /* makes it behave like a card */
+    text-decoration: none; /* remove underline */
+    color: black; /* ensure text stays readable */
+    background-color: #e4bb33;
+    padding: 10px; /* Adds internal spacing */
+    border: 1px solid #ccc; /* Optional border */
+}
+
+.sticky-note:hover {
+    transform: scale(1.08) rotate(-2deg);
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35));
+}
+

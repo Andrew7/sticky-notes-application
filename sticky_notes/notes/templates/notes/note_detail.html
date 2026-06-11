@@ -1,0 +1,45 @@
+<!-- notes/templates/notes/note_detail.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    Sticky Note Board - {{ note.title }}
+{% endblock %}
+{% block content %}
+    <h2>
+        {{ note.title }}
+    </h2>
+    <p>
+        {{ note.content }}
+    </p>
+    <p>
+        Created at: {{ note.created_at }}
+    </p>
+    <p>
+        Created by: {{ note.author }}
+    </p>    
+    <div>
+        <a href="{% url 'note_update' pk=note.pk %}" class="floating-note">
+            <img
+            src="{% static 'notes/StickyNoteIcon_Copilot.png' %}"
+            alt="Edit Sticky Note"
+            >
+            <p class="mini-text">Edit Sticky Note</p>
+        </a>
+
+        <a href="{% url 'note_delete' pk=note.pk %}" class="floating-note">
+            <img
+            src="{% static 'notes/StickyNoteBin.png' %}"
+            alt="Delete Sticky Note"
+            >
+            <p class="mini-text">Delete Sticky Note</p>
+        </a>
+
+        <a href="{% url 'note_list' %}" class="floating-note">
+            <img
+            src="{% static 'notes/StickyNoteBack.png' %}"
+            alt="Back to Note List"
+            >
+            <p class="mini-text">Back to Note List</p>
+        </a>
+    </div>
+{% endblock %}

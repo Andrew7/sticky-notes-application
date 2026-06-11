@@ -1,0 +1,30 @@
+<!-- posts/templates/base.html -->
+
+<!--
+Note Microsoft Copilot 2026 was used to generate all create images in static folder and used for debugging
+-->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="{% static 'notes/StickyNoteIcon_Copilot.png' %}" sizes="32x32" type="image/png">
+    <title>
+      {% block title %}Sticky Note Board{% endblock title %}
+    </title>
+    <!-- Fix: stylesheet was never linked -->
+    <link rel="stylesheet" href="{% static 'notes/styles.css' %}?v=2">
+  </head>
+  <body>
+    <header>
+      <h1>
+        {% block header %}Sticky Note Board{% endblock header %}
+      </h1>
+    </header>
+    <main>
+      {% block content %}{% endblock content %}
+    </main>
+    <footer></footer>
+  </body>
+</html>

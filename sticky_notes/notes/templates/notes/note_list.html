@@ -1,0 +1,34 @@
+<!-- notes/templates/notes/note_list.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    Sticky Note Board - {{ page_title }}
+{% endblock %}
+{% block content %}
+    <h2>
+        {{ page_title }}
+    </h2>
+
+    <div>
+            <div class="horizontal-array">
+                <a href="{% url 'note_create' %}" class="floating-note">
+                    <img
+                    src="{% static 'notes/StickyNoteIcon_Plus.png' %}"
+                    alt="Add Sticky Note"
+                    >
+                    <p class="mini-text">Add Sticky Note</p>
+                </a>
+                {% for note in notes %}
+                <a href="{% url 'note_detail' pk=note.pk %}" class="sticky-note">
+                    <strong>
+                        {{ note.title }}
+                    </strong>
+                    <p>
+                      {{ note.content }}
+                    </p>
+                </a>
+                {% endfor %}
+            </div>
+        
+        </div>
+{% endblock %}
